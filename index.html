@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta Épica 💍</title>
+<style>
+body {
+  margin:0;
+  background: linear-gradient(to top,#020111,#191621);
+  overflow:hidden;
+  font-family: Arial, sans-serif;
+  color:white;
+  text-align:center;
+  position:relative;
+}
+
+/* Botón idioma */
+.lang-btn{
+  position:absolute;
+  top:10px;
+  right:10px;
+  padding:8px 15px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+  z-index:1000;
+}
+
+/* Título */
+h1{
+  font-size:48px;
+  margin-top:30px;
+  text-shadow:0 0 10px #ff4d6d;
+}
+
+/* Carta */
+.letter{
+  width:350px;
+  background:#fff;
+  color:#333;
+  margin:20px auto;
+  border-radius:12px;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  transition:0.6s;
+  padding-bottom:20px;
+  box-shadow:0 0 20px #ff4d6d55;
+}
+
+.letter.open{
+  height:auto;
+}
+
+.letter-content{
+  opacity:0;
+  padding:20px;
+  transition:1s;
+}
+
+.letter.open .letter-content{
+  opacity:1;
+}
+
+/* Botones dentro de la carta */
+.letter-buttons{
+  margin-top:20px;
+  display:flex;
+  justify-content: center;
+  gap:20px;
+}
+
+.propose-btn{
+  padding:10px 20px;
+  background:#ff4d6d;
+  border:none;
+  border-radius:25px;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 0 10px #ff4d6d;
+}
+
+.propose-btn:hover{
+  background:#ff1e4d;
+  transform:scale(1.05);
+  box-shadow:0 0 25px #ff4d6d;
+}
+
+/* Mensaje final debajo de la carta */
+#finalMessage{
+  display:none;
+  font-size:24px;
+  margin-top:15px;
+  color:#ffb3c6;
+  animation:fadeIn 2s ease;
+  text-shadow:0 0 10px #ff4d6d;
+}
+
+/* Fotos en forma de corazón / brillo */
+.photo{
+  width:160px;
+  height:160px;
+  border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+  object-fit:cover;
+  position:absolute;
+  top:220px;
+  transform: scale(0.5) rotate(-20deg);
+  opacity:0;
+  transition:1.5s ease-in-out;
+  box-shadow:0 0 20px #ff4d6d;
+}
+
+/* Fotos izquierda y derecha inicial */
+#photoLeft{
+  left:15%;
+}
+
+#photoRight{
+  right:15%;
+}
+
+/* Fotos animadas al centro con brillo */
+.photo.center{
+  top:150px;
+  transform: scale(1) rotate(0deg);
+  opacity:1;
+  animation:glow 1s ease-in-out infinite alternate;
+}
+
+/* Corazones y pétalos */
+.heart, .petal{
+  position:absolute;
+  font-size:16px;
+  color:#ff4d6d;
+  user-select:none;
+  pointer-events:none;
+}
+
+/* Fuegos artificiales */
+.firework{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:#ffe066;
+  border-radius:50%;
+  top:50%;
+  left:50%;
+  animation:explode 1s ease-out forwards;
+}
+
+/* Animaciones */
+@keyframes explode{
+  0%{transform: translate(0,0) scale(1); opacity:1;}
+  100%{transform: translate(var(--x), var(--y)) scale(3); opacity:0;}
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+@keyframes glow{
+  from{box-shadow:0 0 20px #ff4d6d;}
+  to{box-shadow:0 0 40px #ff9ec4;}
+}
+</style>
+</head>
+<body>
+
+<button class="lang-btn" onclick="toggleLang()">English</button>
+
+<h1 id="title">Para mi amada Riham 💖</h1>
+
+<!-- Carta -->
+<div class="letter" onclick="openLetter(this)">
+  <div class="letter-content" id="letterText">
+    Mi querida Riham 💕<br><br>
+    Desde que llegaste a mi vida, todo es más hermoso.<br>
+    Eres mi alegría, mi paz y mi todo.<br><br>
+    Hoy quiero hacerte la pregunta más importante de mi vida:<br><br>
+    <b>¿Quieres casarte conmigo? 💍</b>
+    <div class="letter-buttons">
+      <button class="propose-btn" onclick="chooseYes(event)">Sí 💖</button>
+      <button class="propose-btn" onclick="chooseNo(event)">No 😢</button>
+    </div>
+  </div>
+</div>
+
+<!-- Fotos -->
+<img src="foto.jpeg" class="photo" id="photoLeft" alt="Foto de Riham">
+<img src="foto.jpeg" class="photo" id="photoRight" alt="Foto de Riham">
+
+<!-- Mensaje final -->
+<div id="finalMessage"></div>
+
+<!-- Música -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let lang="es";
+
+/* Cambiar idioma */
+function toggleLang(){
+  if(lang==="es"){
+    lang="en";
+    document.querySelector(".lang-btn").innerText="English";
+    document.getElementById("title").innerText="For my beloved Riham 💖";
+    document.getElementById("letterText").innerHTML=`
+      My dear Riham 💕<br><br>
+      Since you came into my life everything became more beautiful.<br>
+      You are my joy, my peace and my everything.<br><br>
+      Today I want to ask you the most important question of my life:<br><br>
+      <b>Will you marry me? 💍</b>
+      <div class="letter-buttons">
+        <button class="propose-btn" onclick="chooseYes(event)">Yes 💖</button>
+        <button class="propose-btn" onclick="chooseNo(event)">No 😢</button>
+      </div>
+    `;
+  } else if(lang==="en"){
+    lang="fr";
+    document.querySelector(".lang-btn").innerText="Français";
+    document.getElementById("title").innerText="Pour ma bien-aimée Riham 💖";
+    document.getElementById("letterText").innerHTML=`
+      Ma chère Riham 💕<br><br>
+      Depuis que tu es entrée dans ma vie, tout est devenu plus beau.<br>
+      Tu es ma joie, ma paix et mon tout.<br><br>
+      Aujourd'hui, je veux te poser la question la plus importante de ma vie:<br><br>
+      <b>Veux-tu m'épouser ? 💍</b>
+      <div class="letter-buttons">
+        <button class="propose-btn" onclick="chooseYes(event)">Oui 💖</button>
+        <button class="propose-btn" onclick="chooseNo(event)">Non 😢</button>
+      </div>
+    `;
+  } else{
+    lang="es";
+    document.querySelector(".lang-btn").innerText="Español";
+    document.getElementById("title").innerText="Para mi amada Riham 💖";
+    document.getElementById("letterText").innerHTML=`
+      Mi querida Riham 💕<br><br>
+      Desde que llegaste a mi vida, todo es más hermoso.<br>
+      Eres mi alegría, mi paz y mi todo.<br><br>
+      Hoy quiero hacerte la pregunta más importante de mi vida:<br><br>
+      <b>¿Quieres casarte conmigo? 💍</b>
+      <div class="letter-buttons">
+        <button class="propose-btn" onclick="chooseYes(event)">Sí 💖</button>
+        <button class="propose-btn" onclick="chooseNo(event)">No 😢</button>
+      </div>
+    `;
+  }
+}
+
+/* Abrir carta y música */
+function openLetter(el){
+  el.classList.add("open");
+  document.getElementById("music").play();
+}
+
+/* Corazones y pétalos en el medio */
+function heartsPetalsHeartMiddle(){
+  const photoLeft = document.getElementById("photoLeft");
+  const photoRight = document.getElementById("photoRight");
+
+  const centerX = (photoLeft.offsetLeft + photoRight.offsetLeft + photoRight.offsetWidth) / 2;
+  const centerY = (photoLeft.offsetTop + photoLeft.offsetHeight/2 + photoRight.offsetTop + photoRight.offsetHeight/2)/2;
+
+  const num = 100;
+  for(let i=0;i<num;i++){
+    const t = i * (Math.PI*2/num);
+    const x = 16 * Math.pow(Math.sin(t),3);
+    const y = 13 * Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t);
+    const scale = 12;
+
+    const h = document.createElement("div");
+    h.className = i%2===0?'heart':'petal';
+    h.innerHTML = i%2===0?'❤':'❀';
+    h.style.left = (centerX + x*scale) + "px";
+    h.style.top = (centerY - y*scale) + "px";
+    h.style.fontSize = (12 + Math.random()*10) + "px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+  }
+}
+
+/* Fuegos artificiales grandes y brillantes */
+function fireworks(){
+  for(let i=0;i<50;i++){
+    const f=document.createElement("div");
+    f.className="firework";
+    const x = (Math.random()-0.5)*800;
+    const y = (Math.random()-0.5)*600;
+    f.style.setProperty('--x', x+'px');
+    f.style.setProperty('--y', y+'px');
+    f.style.left="50%";
+    f.style.top="50%";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1800);
+  }
+}
+
+/* Elegir Sí */
+function chooseYes(event){
+  event.stopPropagation();
+  document.getElementById("finalMessage").innerText="¡Sí! Te amo y quiero pasar toda mi vida contigo 💖💍";
+  document.getElementById("finalMessage").style.display="block";
+  
+  document.getElementById("photoLeft").classList.add("center");
+  document.getElementById("photoRight").classList.add("center");
+  
+  heartsPetalsHeartMiddle(); // corazón solo en medio
+  fireworks();
+}
+
+/* Elegir No */
+function chooseNo(event){
+  event.stopPropagation();
+  document.getElementById("finalMessage").innerText="Oh 😢… espero que cambies de idea 💔";
+  document.getElementById("finalMessage").style.display="block";
+}
+</script>
+</body>
+</html>
